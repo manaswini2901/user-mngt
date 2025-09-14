@@ -1,0 +1,70 @@
+### 1) Login (run first)
+# After sending, copy the csrf cookie value from the Set-Cookie header (e.g., csrf=abc123...)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+
+### 2) Create User (requires session cookie from login + CSRF header)
+# Paste the csrf cookie value you copied from the login response below:
+POST http://localhost:3000/users
+Content-Type: application/json
+x-csrf-token: 5xatkevk2pp
+
+{
+  "firstName": "Test12",
+  "lastName": "User",
+  "email": "test12@example.com",
+  "phone": "555-9999",
+  "role": "USER",
+  "status": "ACTIVE",
+  "password": "test1234"
+}
+
+### 3) List Users (requires login)
+GET http://localhost:3000/users
+
+### 4) List Users with search
+GET http://localhost:3000/users?q=admin
+
+### 5) List Users — page 2
+GET http://localhost:3000/users?page=2
+
+### 6) Get one user by id
+# Replace :id with a real id (e.g., 1 or any id from the list)
+GET http://localhost:3000/users/3
+
+### 7) Update User (requires session + CSRF)
+# Replace :id with the user id you want to update (e.g., 1).
+# Paste the csrf cookie value from the latest login response below.
+PATCH http://localhost:3000/users/2
+Content-Type: application/json
+x-csrf-token: pzyvhfvklem
+
+{
+  "phone": "555-1111",
+  "status": "INACTIVE"
+}
+
+### 8) Verify the update (auth only; no CSRF needed)
+GET http://localhost:3000/users/1
+
+
+### 9) Delete a user (requires session + CSRF)
+# Choose a non-admin test user id (e.g., the one you created earlier).
+# Paste the csrf cookie value from the latest login response below.
+DELETE http://localhost:3000/users/4
+x-csrf-token: pzyvhfvklem
+
+### Verify it’s gone (should be 404 if deleted)
+GET http://localhost:3000/users/4
+
+## check user and admin
+GET http://localhost:3000/users
+
+### 9) Logout
+POST http://localhost:3000/auth/logout
+
